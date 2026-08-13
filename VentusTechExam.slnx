@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VentusTechExam.API/VentusTechExam.API.csproj" />
+    <Project Path="src/VentusTechExam.Application/VentusTechExam.Application.csproj" />
+    <Project Path="src/VentusTechExam.Domain/VentusTechExam.Domain.csproj" />
+    <Project Path="src/VentusTechExam.Infrastructure/VentusTechExam.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VentusTechExam.API.Tests/VentusTechExam.API.Tests.csproj" />
+    <Project Path="tests/VentusTechExam.Application.Tests/VentusTechExam.Application.Tests.csproj" />
+    <Project Path="tests/VentusTechExam.Domain.Tests/VentusTechExam.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

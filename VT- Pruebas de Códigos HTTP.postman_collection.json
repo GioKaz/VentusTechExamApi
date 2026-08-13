@@ -1,0 +1,169 @@
+{
+  "info": {
+    "_postman_id": "eaa45d09-cb5e-4a67-95f1-dea495a43ebb",
+    "name": "VT- Pruebas de Códigos HTTP",
+    "description": "Colección para demostrar los diferentes códigos HTTP (200, 201, 400, 404, 500) en el review de código en vivo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30106404"
+  },
+  "item": [
+    {
+      "name": "1. GET Tareas (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7004/api/Tasks?page=1&pageSize=20",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "Tasks"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Retorna un 200 OK y la lista de tareas paginadas."
+      },
+      "response": []
+    },
+    {
+      "name": "2. POST Nueva Tarea (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Tarea de Prueba Postman\",\r\n  \"description\": \"Demostrando el 201 Created\",\r\n  \"priority\": 2,\r\n  \"fechaLimite\": \"2026-12-31\",\r\n  \"usuarioResponsable\": \"Admin\"\r\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7004/api/tasks",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Crea una nueva tarea válida y retorna un 201 Created."
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Tarea Inválida (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"\", \r\n  \"description\": \"\",\r\n  \"priority\": 0,\r\n  \"fechaLimite\": \"2020-01-01\",\r\n  \"usuarioResponsable\": \"\"\r\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7004/api/tasks",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Falla a propósito las validaciones de FluentValidation (Título vacío, fecha pasada). Retorna un 400 Bad Request con detalles."
+      },
+      "response": []
+    },
+    {
+      "name": "4. GET Tarea Inexistente (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7004/api/tasks/999999",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "tasks",
+            "999999"
+          ]
+        },
+        "description": "Intenta buscar un ID que no existe en BD. El middleware de CQRS lanzará una NotFoundException y retornará un 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE Tarea Inexistente (404 Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7004/api/tasks/999999",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "tasks",
+            "999999"
+          ]
+        },
+        "description": "Mismo caso, pero intentando eliminar."
+      },
+      "response": []
+    },
+    {
+      "name": "6. GET Error Servidor (500 Internal Server Error)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7004/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7004",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "NOTA PARA EL REVIEW EN VIVO: Para que este endpoint regrese un 500 real, apaga el servicio de SQL Server desde 'Servicios' (services.msc) o cambia un caracter en la cadena de conexión del appsettings.json antes de mandarlo."
+      },
+      "response": []
+    }
+  ]
+}
